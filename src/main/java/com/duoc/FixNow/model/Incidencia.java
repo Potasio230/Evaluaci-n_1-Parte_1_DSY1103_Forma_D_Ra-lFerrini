@@ -15,7 +15,7 @@ public class Incidencia {
     private String usuarioReportante;
     private String fecha;
 
-    //Constructor vacío
+    //Constructor vacíoo
 
     public Incidencia() {
     }
