@@ -31,10 +31,17 @@ public class IncidenciaController {
         Incidencia incidencia = incidenciaService.buscarPorId(id);
 
         if (incidencia == null){
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("ID NO ENCONTRADO");
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("ID NO ENCONTRADO"); //ERROR 404
 
         }
         return  ResponseEntity.ok(incidencia);
+    }
+
+    //Buscar por estado
+    @GetMapping("/estado/{estado}")
+    public ResponseEntity<List<Incidencia>> buscarPorEstado(@PathVariable boolean estado) {
+        List<Incidencia> lista = incidenciaService.buscarPorEstado(estado);
+        return ResponseEntity.ok(lista);
     }
 
     //Crear incidencia
@@ -46,7 +53,7 @@ public class IncidenciaController {
         incidencia.getEstado() == null||
         incidencia.getPrioridad() == null||
         incidencia.getUsuarioReportante() == null){
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Datos inválidos");
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Datos inválidos"); //ERROR 400
         }
         Incidencia nueva = incidenciaService.guardar(incidencia);
         return ResponseEntity.status(HttpStatus.CREATED).body(nueva);
@@ -58,7 +65,7 @@ public class IncidenciaController {
         Incidencia actualizada = incidenciaService.actualizar(id, incidencia);
 
         if (actualizada == null){
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Incidencia no encontrada");
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Incidencia no encontrada"); //ERROR 404
         }
         return ResponseEntity.ok(actualizada);
 

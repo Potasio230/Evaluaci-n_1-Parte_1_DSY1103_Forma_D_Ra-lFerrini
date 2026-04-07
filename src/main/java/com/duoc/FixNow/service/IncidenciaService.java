@@ -5,6 +5,7 @@ import com.duoc.FixNow.model.Incidencia;
 import com.duoc.FixNow.repository.IncidenciaRepository;
 import org.springframework.stereotype.Service;
 
+
 import java.util.List;
 import java.util.Optional;
 
@@ -28,6 +29,11 @@ public class IncidenciaService {
     public Incidencia buscarPorId(Integer id){
         Optional<Incidencia> incidencia = incidenciaRepository.findById(id);
         return incidencia.orElse(null);
+    }
+
+    //Buscar por estado
+    public List<Incidencia> buscarPorEstado(boolean estado){
+        return incidenciaRepository.findByEstado(estado);
     }
 
     //Crear

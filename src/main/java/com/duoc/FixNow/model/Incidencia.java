@@ -5,23 +5,26 @@ import jakarta.persistence.Id;
 
 @Entity
 public class Incidencia {
-
+//Raúl Ferrini
     @Id
     private Integer id;
     private String titulo;
     private String descripcion;
-    private String estado;
+    private Boolean estado;
     private String prioridad;
     private String usuarioReportante;
     private String fecha;
 
-    //Constructor vacíoo
+    //Constructor vacio
 
     public Incidencia() {
     }
 
+
     //Constructor normal
-    public Incidencia(Integer id, String titulo, String descripcion, String estado, String prioridad, String usuarioReportante, String fecha) {
+
+
+    public Incidencia(Integer id, String titulo, String descripcion, Boolean estado, String prioridad, String usuarioReportante, String fecha) {
         this.id = id;
         this.titulo = titulo;
         this.descripcion = descripcion;
@@ -30,6 +33,8 @@ public class Incidencia {
         this.usuarioReportante = usuarioReportante;
         this.fecha = fecha;
     }
+
+    //Getters y Setters
 
     public Integer getId() {
         return id;
@@ -55,11 +60,11 @@ public class Incidencia {
         this.descripcion = descripcion;
     }
 
-    public String getEstado() {
+    public Boolean getEstado() {
         return estado;
     }
 
-    public void setEstado(String estado) {
+    public void setEstado(Boolean estado) {
         this.estado = estado;
     }
 
